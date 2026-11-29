@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | AN LAWIG</title>
+<meta name="description" content="AN LAWIG, ang opisyal na publikasyon ng mga mag-aaral. Panulat ang Sagwan, Katotohanan ang Tangan.">
+<meta name="theme-color" content="#0A1F5C">
+<meta property="og:site_name" content="AN LAWIG">
+<meta property="og:title" content="Dashboard | AN LAWIG">
+<meta property="og:description" content="AN LAWIG, ang opisyal na publikasyon ng mga mag-aaral. Panulat ang Sagwan, Katotohanan ang Tangan.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logos/lawig-pfp.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logos/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/logos/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/logos/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Oswald:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-root="" data-page="admin">
+<div id="loader" role="status" aria-label="Naglo-load ang AN LAWIG"><div class="ld-logo"><img src="assets/logos/lawig-pfp.png" alt=""></div><div class="ld-name" aria-hidden="true"><span style="animation-delay:0.25s">A</span><span style="animation-delay:0.32s">N</span><span style="animation-delay:0.39s">&nbsp;</span><span style="animation-delay:0.46s">L</span><span style="animation-delay:0.53s">A</span><span style="animation-delay:0.60s">W</span><span style="animation-delay:0.67s">I</span><span style="animation-delay:0.74s">G</span></div><div class="ld-tag">Panulat ang Sagwan, Katotohanan ang Tangan.</div></div>
+<a class="skip" href="#main">Lumaktaw sa nilalaman</a>
+<header id="site-header" class="site-header"></header>
+<main id="main">
+<section class="wrap band">
+  <h1 class="sec-title">Dashboard ng Nilalaman</h1>
+  <p class="notice"><strong>Prototype lamang.</strong> Nakaimbak ang mga pagbabago sa localStorage ng browser na ito at walang login. Hindi ito ligtas at hindi para sa maraming user. Kailangan ng backend ang tunay na sistema. Ang mga orihinal na artikulo ay nasa <code>js/data.js</code>.</p>
+  <form id="gate" class="panel" style="max-width:420px"><h2>Mag-login</h2><label>Password<input id="gate-pw" type="password" required autocomplete="current-password"></label><p id="gate-err" class="muted" role="alert"></p><button class="btn" type="submit">Pumasok</button></form>
+  <div id="admin-app" hidden>
+  <div class="row" style="margin-top:20px;flex-wrap:wrap"><button class="btn" type="button" id="export">I-download ang data.js</button><button class="btn ghost-btn" type="button" id="reset-all">Ibalik sa orihinal</button><button class="btn ghost-btn" type="button" id="logout">Mag-logout</button></div>
+  <div class="admin-grid">
+    <form id="art-form" class="panel">
+      <h2>Artikulo</h2>
+      <input type="hidden" id="f-id">
+      <label>Pamagat<input id="f-title" required></label>
+      <label>Seksyon o pangyayari (hal. MATH HERO 2026)<input id="f-kick"></label>
+      <label>Kategorya<select id="f-cat"></select></label>
+      <label>May-akda<input id="f-author" required></label>
+      <label>Petsa<input id="f-date" type="date" required></label>
+      <label>Larawan<input id="f-img" type="file" accept="image/*"></label>
+      <label>Caption at kredito<input id="f-cap" placeholder="Caption. Kuha ni …"></label>
+      <label>Nilalaman (maglagay ng blangkong linya sa pagitan ng talata)<textarea id="f-body" rows="8" required></textarea></label>
+      <label>Katayuan<select id="f-status"><option value="published">Nailathala</option><option value="draft">Draft</option></select></label>
+      <label class="check"><input id="f-feat" type="checkbox"> Itampok na artikulo</label>
+      <div class="row"><button class="btn" type="submit">I-save ang artikulo</button><button class="btn ghost-btn" type="button" id="art-reset">Linisin ang form</button></div>
+    </form>
+    <div class="panel"><h2>Lahat ng artikulo</h2><label>Salain ayon sa kategorya<select id="f-filter"></select></label><div id="art-table" class="scroll"></div></div>
+  </div></div>
+</section>
+</main>
+<footer id="site-footer" class="site-footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/search.js"></script>
+<script src="js/articles.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
