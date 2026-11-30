@@ -6,8 +6,17 @@ const thumb = a => src(a.thumb || a.image) || ph(a.id);
 /* Previews show the pubmat and the headline only: no byline, date, label or summary. */
 const card = (a, i = 0) => `<article class="card" style="--i:${i}"><a class="shot" href="${href(a)}" tabindex="-1" aria-hidden="true"><img src="${thumb(a)}" alt="" loading="lazy" width="640" height="360"></a><div class="txt"><h3><a href="${href(a)}">${esc(a.title)}</a></h3></div></article>`;
 /* Byline icons: pen for the reporter, calendar for the date (decorative, hidden from screen readers) */
-const ICON_PEN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
-const ICON_DATE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>';
+/* Quill pen with ink line, and a desk calendar with rings, day squares and a page curl */
+const ICON_PEN = '<svg class="ic-pen" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+  + '<path fill="currentColor" d="M21.4 1.2c-5.3.7-10.4 5-13.2 13.4l1.6 1c6-3.6 10.6-8 12-13.6Z"/>'
+  + '<path fill="none" stroke="#fff" stroke-width=".55" stroke-linecap="round" d="M9.3 15.1 20.9 1.9M14.6 9.6l3.2-.5M12.4 12.2l2.6-.2M17.1 6.4l2.9-.9"/>'
+  + '<path fill="currentColor" d="M8.3 14.6l1.6 1-.6.8-2.9 4-.1-.1 1.4-4.9Z"/>'
+  + '<path fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round" d="M6.5 20.6c3.2.9 6.7.6 6.8-1 .1-1.5-2.9-1.5-2.5-2.8.4-1.1 4.4-1.3 9.4-1.1"/></svg>';
+const ICON_DATE = '<svg class="ic-date" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'
+  + '<path stroke-width="1.6" d="M5.5 5h13A2.5 2.5 0 0 1 21 7.5v8L16.5 20h-11A2.5 2.5 0 0 1 3 17.5v-10A2.5 2.5 0 0 1 5.5 5Z"/>'
+  + '<path stroke-width="1.6" d="M16.5 20v-2.5a2 2 0 0 1 2-2H21M3 9.5h18M8 3v3.5M16 3v3.5"/>'
+  + '<g stroke-width="1"><rect x="5.6" y="11.6" width="1.9" height="1.9" rx=".4"/><rect x="9.1" y="11.6" width="1.9" height="1.9" rx=".4"/><rect x="12.6" y="11.6" width="1.9" height="1.9" rx=".4"/><rect x="16.1" y="11.6" width="1.9" height="1.9" rx=".4"/>'
+  + '<rect x="5.6" y="15.2" width="1.9" height="1.9" rx=".4"/><rect x="9.1" y="15.2" width="1.9" height="1.9" rx=".4"/><rect x="12.6" y="15.2" width="1.9" height="1.9" rx=".4"/></g></svg>';
 /* The default "Pubmat ng AN LAWIG" credit is not shown as a caption; real captions still are. */
 const caption = a => a.caption && !/^pubmat ng an lawig\b/i.test(a.caption.trim()) ? `<figcaption>${esc(a.caption)}</figcaption>` : '';
 

@@ -119,7 +119,7 @@ button,input,select,textarea{font:inherit}
 .reader h1{font:600 32px/1.2 var(--disp);margin-bottom:.5em}
 .reader .by{display:flex;flex-wrap:wrap;gap:4px 22px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0;font-size:14px;font-weight:400;color:var(--muted)}
 .reader .by>span{display:inline-flex;align-items:center;gap:6px}
-.reader .by svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--gold-d);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.reader .by svg{width:18px;height:18px;flex:none;color:var(--ink)}
 .reader .by .author{color:var(--ink);font-weight:400}
 .reader figure{margin:32px -70px 36px}
 .reader figure img{width:100%;aspect-ratio:16/9;object-fit:cover}

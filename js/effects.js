@@ -26,9 +26,12 @@
   const NIB = '<svg viewBox="0 0 24 38" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 1c1.2 5.6 4.2 11.6 9 17.4-.6 3.6-2.6 6.6-3.9 9.6H6.9C5.6 25 3.6 22 3 18.4 7.8 12.6 10.8 6.6 12 1Zm-.45 3.2v13.1a2.3 2.3 0 1 0 .9 0V4.2h-.9Z"/><rect x="6.2" y="29.3" width="11.6" height="2.2" rx="1.1"/><rect x="6.2" y="32.6" width="11.6" height="3.2" rx="1.6"/></svg>';
   const pen = Object.assign(document.createElement('button'), {type: 'button', className: 'pen-top', innerHTML: NIB});
   pen.setAttribute('aria-label', 'Bumalik sa itaas ng pahina'); pen.title = 'Bumalik sa itaas';
-  pen.addEventListener('click', () => {
+  pen.addEventListener('click', event => {
     scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    document.querySelector('.site-header a, .skip')?.focus({preventScroll: true});
+    // Keyboard users (Enter/Space give e.detail 0) continue from the logo; mouse/touch users just scroll up.
+    // Never focus the hidden "Lumaktaw sa nilalaman" skip link, which would make it appear.
+    if (event.detail === 0) document.querySelector('.site-header .brand')?.focus({preventScroll: true});
+    else pen.blur();
   });
   if (document.body.dataset.page !== 'admin') document.body.append(pen);
   const showPen = () => pen.classList.toggle('show', scrollY > 480);
