@@ -15,14 +15,13 @@ function listResults(items, emptyMsg) {
 }
 const pages = {
   home() {
-    /* Top stories: everything except sports; sports get their own Pampalakasan section below. */
-    const sports = published().filter(a => a.category === 'Sports');
-    $('sports-grid').innerHTML = sports.slice(0, 6).map(card).join('')
-      || '<p class="empty">Wala pang nailalathalang artikulo sa Pampalakasan.</p>';
-    const all = published().filter(a => a.category !== 'Sports'), events = ['Lahat', ...new Set(all.map(a => a.event).filter(Boolean))];
+    const all = published(), events = ['Lahat', ...new Set(all.map(a => a.event).filter(Boolean))];
+    /* "Lahat" highlight: the 3 newest Balita and the 3 newest Pampalakasan, mixed in one grid (Balita first). */
+    const news = all.filter(a => a.category !== 'Sports').slice(0, 3), sports = all.filter(a => a.category === 'Sports').slice(0, 3);
+    const highlight = [0, 1, 2].flatMap(i => [news[i], sports[i]]).filter(Boolean);
     $('chips').innerHTML = events.map((c, i) => `<button type="button" class="chip${i ? '' : ' on'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
     const draw = c => {
-      const list = all.filter(a => c === 'Lahat' || a.event === c).slice(0, 6);
+      const list = c === 'Lahat' ? highlight : all.filter(a => a.event === c).slice(0, 6);
       $('top-grid').innerHTML = list.map((a, i) =>
         `<article class="story${i ? '' : ' big'}" style="--i:${i}"><a class="shot" href="${href(a)}" tabindex="-1" aria-hidden="true"><img src="${i ? thumb(a) : src(a.image) || thumb(a)}" alt="" ${i ? 'loading="lazy"' : ''}></a><div class="txt"><h3><a href="${href(a)}">${esc(a.title)}</a></h3></div></article>`).join('')
         || '<p class="empty">Wala pang artikulo sa pangkat na ito.</p>';
