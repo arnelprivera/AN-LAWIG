@@ -15,7 +15,11 @@ function listResults(items, emptyMsg) {
 }
 const pages = {
   home() {
-    const all = published(), events = ['Lahat', ...new Set(all.map(a => a.event).filter(Boolean))];
+    /* Top stories: everything except sports; sports get their own Pampalakasan section below. */
+    const sports = published().filter(a => a.category === 'Sports');
+    $('sports-grid').innerHTML = sports.slice(0, 6).map(card).join('')
+      || '<p class="empty">Wala pang nailalathalang artikulo sa Pampalakasan.</p>';
+    const all = published().filter(a => a.category !== 'Sports'), events = ['Lahat', ...new Set(all.map(a => a.event).filter(Boolean))];
     $('chips').innerHTML = events.map((c, i) => `<button type="button" class="chip${i ? '' : ' on'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
     const draw = c => {
       const list = all.filter(a => c === 'Lahat' || a.event === c).slice(0, 6);
