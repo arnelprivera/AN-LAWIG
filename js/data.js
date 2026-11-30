@@ -609,7 +609,6 @@ const AL_ARTICLES = [
   "event": "Pinning at NEMSUGA 2026",
   "author": "Ernest John Palma",
   "credits": [
-   "Ulat ni Ernest John Palma",
    "Larawang kuha ni Vina Grace Andahao",
    "Pag-aanyo ni Philip Sapong"
   ],
