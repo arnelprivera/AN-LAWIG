@@ -664,7 +664,6 @@ const AL_ARTICLES = [
   "event": "MATH HERO 2026",
   "author": "Irish Ilogon at Venise Orpesa",
   "credits": [
-   "Ulat nina Irish Ilogon at Venise Orpesa",
    "Mga larawang kuha ni Jenefer Espinoza, Efril Ann Gonzales, Mia Camille Cubero, at Rigene De Castro",
    "Pag-aanyo nina Roderick Toledo at Matt Casio"
   ],
