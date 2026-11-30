@@ -1,9 +1,9 @@
 'use strict';
 /* Shared data, helpers and footer for AN LAWIG. Published articles come from js/data.js, which the admin API (api/) regenerates on every save. */
 const ROOT = document.body.dataset.root || '';
-/* Public categories. 'Science and Technology' and 'Photojournalism' were retired (no articles used them). 'Sports' is shown as Pampalakasan. */
-const CATS = ['News','Editorial','Opinion','Features','Literary','Sports'];
-const LABEL = {'News':'Balita','Editorial':'Editoryal','Opinion':'Opinyon','Features':'Lathalain','Literary':'Panitikan','Sports':'Pampalakasan'};
+/* Public categories. 'Science and Technology' and 'Photojournalism' were retired (no articles used them). 'Sports' is shown as Pampalakasan, 'Cartoon' as Kartun. */
+const CATS = ['News','Editorial','Opinion','Features','Literary','Cartoon','Sports'];
+const LABEL = {'News':'Balita','Editorial':'Editoryal','Opinion':'Opinyon','Features':'Lathalain','Literary':'Panitikan','Cartoon':'Kartun','Sports':'Pampalakasan'};
 const t = c => LABEL[c] || c;
 const slug = c => c.toLowerCase().replace(' and ', '-').replace(/\s+/g, '-');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));

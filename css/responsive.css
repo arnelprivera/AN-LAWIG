@@ -15,8 +15,8 @@
   .dropdown.open{display:block}
 }
 @media (max-width:620px){
-  .grid3,.top-grid,.foot,.lupon-grid{grid-template-columns:1fr}.story.big{grid-column:auto}
-  .lead-grid{gap:10px;padding:10px}.lead-grid figcaption{font-size:.95rem;line-height:1.3}
+  .grid3,.top-grid,.foot{grid-template-columns:1fr}.story.big{grid-column:auto}
+  .board-grid{gap:10px}.board-grid .desk{grid-column:1/-1}
   .brand{font-size:1.25rem}.brand img{width:40px;height:40px}
   .pen-top{right:14px;bottom:14px;width:46px;height:46px}
   .reader .body p{font-size:1.12rem}.pn{grid-template-columns:1fr}.pn div:last-child{text-align:left}

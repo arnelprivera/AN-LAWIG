@@ -2,7 +2,7 @@
 /* Validation and record building for articles. Everything that reaches content/articles.json and
    js/data.js passes through here. Text is stored as plain text; the public pages escape it on render. */
 
-const CATEGORIES = ['News', 'Editorial', 'Opinion', 'Features', 'Literary', 'Sports'];
+const CATEGORIES = ['News', 'Editorial', 'Opinion', 'Features', 'Literary', 'Cartoon', 'Sports'];
 const STATUSES = ['published', 'draft'];
 const MAX_IMAGE = 3 * 1024 * 1024, MAX_THUMB = 800 * 1024;
 

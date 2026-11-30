@@ -5,6 +5,9 @@ const href = a => `${ROOT}article-details.html?id=${a.id}`;
 const thumb = a => src(a.thumb || a.image) || ph(a.id);
 /* Previews show the pubmat and the headline only: no byline, date, label or summary. */
 const card = (a, i = 0) => `<article class="card" style="--i:${i}"><a class="shot" href="${href(a)}" tabindex="-1" aria-hidden="true"><img src="${thumb(a)}" alt="" loading="lazy" width="640" height="360"></a><div class="txt"><h3><a href="${href(a)}">${esc(a.title)}</a></h3></div></article>`;
+/* Byline icons: pen for the reporter, calendar for the date (decorative, hidden from screen readers) */
+const ICON_PEN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+const ICON_DATE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>';
 /* The default "Pubmat ng AN LAWIG" credit is not shown as a caption; real captions still are. */
 const caption = a => a.caption && !/^pubmat ng an lawig\b/i.test(a.caption.trim()) ? `<figcaption>${esc(a.caption)}</figcaption>` : '';
 
@@ -56,7 +59,7 @@ const pages = {
     const url = encodeURIComponent(location.href), ttl = encodeURIComponent(a.title);
     const credits = (a.credits || []).map(c => `<p>${esc(c)}</p>`).join('');
     $('article').innerHTML = `<h1>${esc(a.title)}</h1>
-      <div class="by"><span>Ulat ni <span class="author">${esc(a.author)}</span></span><time datetime="${esc(a.date)}">${fmt(a.date)}</time></div>
+      <div class="by"><span>${ICON_PEN}<span>Ulat ni <span class="author">${esc(a.author)}</span></span></span><span>${ICON_DATE}<time datetime="${esc(a.date)}">${fmt(a.date)}</time></span></div>
       <figure><img src="${src(a.image) || ph(a.id)}" alt="Pubmat ng balita: ${esc(a.title)}" width="1280" height="720">${caption(a)}</figure>
       <div class="body">${a.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
       ${credits ? `<div class="credits">${credits}</div>` : ''}

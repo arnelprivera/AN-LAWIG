@@ -5,13 +5,8 @@
   const file = location.pathname.split('/').pop() || 'index.html';
   const inCat = location.pathname.includes('/categories/');
   const cls = on => on ? ' class="active" aria-current="page"' : '';
-  /* Balita view (News category page and News articles): logo only, without the AN LAWIG wordmark */
-  const page = document.body.dataset.page, artId = +new URLSearchParams(location.search).get('id');
-  const isBalita = (page === 'category' && document.body.dataset.cat === 'News')
-    || (page === 'article' && getArticles().some(a => a.id === artId && a.category === 'News'));
-  document.body.classList.toggle('is-balita', isBalita);
   el.innerHTML = `<nav class="nav" aria-label="Pangunahing nabigasyon">
-    <a class="brand" href="${ROOT}index.html" aria-label="AN LAWIG – Pambungad"><img src="${ROOT}assets/logos/lawig-pfp.png" alt=""><span>AN LAWIG</span></a>
+    <a class="brand" href="${ROOT}index.html" aria-label="AN LAWIG – Pambungad"><img src="${ROOT}assets/logos/lawig-pfp.png" alt=""></a>
     <button class="burger" aria-label="Buksan o isara ang menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul class="menu" id="menu">
       <li><a href="${ROOT}index.html"${cls(file === 'index.html' && !inCat)}>Pambungad</a></li>
