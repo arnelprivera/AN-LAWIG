@@ -906,7 +906,7 @@
   "date": "2026-11-30",
   "category": "Features",
   "status": "published",
-  "featured": true,
+  "featured": false,
   "image": "",
   "thumb": "",
   "caption": "",
@@ -915,5 +915,27 @@
    "Bakit sa tuwing sumasagi sa ating pandinig ang mga awiting pamasko ay napapaiyak tayo? Bakit sa iilang linya pa lamang ng pamilyar na himig, may alaalang marahang humahaplos sa nakaraang pilit tayong ibinabalik?"
   ],
   "order": 35
+ },
+ {
+  "id": 36,
+  "title": "arnold",
+  "kicker": "sds",
+  "event": "ADSDAD",
+  "author": "sddS",
+  "credits": [
+   "sddd"
+  ],
+  "date": "2026-11-30",
+  "category": "Literary",
+  "status": "published",
+  "featured": true,
+  "image": "assets/images/news/u20261130-ea60d05d.jpg",
+  "thumb": "assets/images/news/u20261130-ea60d05d-sm.jpg",
+  "caption": "ASSAD",
+  "summary": "aasda",
+  "body": [
+   "aasda"
+  ],
+  "order": 36
  }
 ]
