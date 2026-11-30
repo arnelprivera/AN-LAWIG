@@ -3,9 +3,10 @@
 const $ = id => document.getElementById(id);
 const href = a => `${ROOT}article-details.html?id=${a.id}`;
 const thumb = a => src(a.thumb || a.image) || ph(a.id);
-const tag = a => a.kicker ? `<span class="tag">${esc(a.kicker)}</span>` : '';
-const meta = a => `<div class="meta"><span>Ulat ni ${esc(a.author)}</span><span>${fmt(a.date)}</span></div>`;
-const card = (a, i = 0) => `<article class="card" style="--i:${i}"><a class="shot" href="${href(a)}" tabindex="-1" aria-hidden="true"><img src="${thumb(a)}" alt="" loading="lazy" width="640" height="360"></a><div class="txt">${tag(a)}<br><h3><a href="${href(a)}">${esc(a.title)}</a></h3>${meta(a)}<p>${esc(a.summary)}</p></div></article>`;
+/* Previews show the pubmat and the headline only: no byline, date, label or summary. */
+const card = (a, i = 0) => `<article class="card" style="--i:${i}"><a class="shot" href="${href(a)}" tabindex="-1" aria-hidden="true"><img src="${thumb(a)}" alt="" loading="lazy" width="640" height="360"></a><div class="txt"><h3><a href="${href(a)}">${esc(a.title)}</a></h3></div></article>`;
+/* The default "Pubmat ng AN LAWIG" credit is not shown as a caption; real captions still are. */
+const caption = a => a.caption && !/^pubmat ng an lawig\b/i.test(a.caption.trim()) ? `<figcaption>${esc(a.caption)}</figcaption>` : '';
 
 function listResults(items, emptyMsg) {
   $('count').textContent = items.length ? `${items.length} artikulo` : '';
@@ -19,7 +20,7 @@ const pages = {
     const draw = c => {
       const list = all.filter(a => c === 'Lahat' || a.event === c).slice(0, 6);
       $('top-grid').innerHTML = list.map((a, i) =>
-        `<article class="story${i ? '' : ' big'}" style="--i:${i}"><a class="shot" href="${href(a)}" tabindex="-1" aria-hidden="true"><img src="${i ? thumb(a) : src(a.image) || thumb(a)}" alt="" ${i ? 'loading="lazy"' : ''}></a><div class="txt">${tag(a)}<br><h3><a href="${href(a)}">${esc(a.title)}</a></h3>${meta(a)}<p>${esc(a.summary)}</p></div></article>`).join('')
+        `<article class="story${i ? '' : ' big'}" style="--i:${i}"><a class="shot" href="${href(a)}" tabindex="-1" aria-hidden="true"><img src="${i ? thumb(a) : src(a.image) || thumb(a)}" alt="" ${i ? 'loading="lazy"' : ''}></a><div class="txt"><h3><a href="${href(a)}">${esc(a.title)}</a></h3></div></article>`).join('')
         || '<p class="empty">Wala pang artikulo sa pangkat na ito.</p>';
     };
     $('chips').addEventListener('click', e => {
@@ -51,15 +52,15 @@ const pages = {
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', `${a.title} | AN LAWIG`);
     const url = encodeURIComponent(location.href), ttl = encodeURIComponent(a.title);
     const credits = (a.credits || []).map(c => `<p>${esc(c)}</p>`).join('');
-    $('article').innerHTML = `${tag(a)}<h1>${esc(a.title)}</h1>
-      <div class="by"><span>Ulat ni <b>${esc(a.author)}</b></span><span>${fmt(a.date)}</span>${a.event ? `<span>${esc(a.event)}</span>` : ''}</div>
-      <figure><img src="${src(a.image) || ph(a.id)}" alt="Pubmat ng balita: ${esc(a.title)}" width="1280" height="720"><figcaption>${esc(a.caption)}</figcaption></figure>
+    $('article').innerHTML = `<h1>${esc(a.title)}</h1>
+      <div class="by"><span>Ulat ni <span class="author">${esc(a.author)}</span></span><time datetime="${esc(a.date)}">${fmt(a.date)}</time></div>
+      <figure><img src="${src(a.image) || ph(a.id)}" alt="Pubmat ng balita: ${esc(a.title)}" width="1280" height="720">${caption(a)}</figure>
       <div class="body">${a.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
       ${credits ? `<div class="credits">${credits}</div>` : ''}
       <div class="share"><span>Ibahagi:</span><a href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" rel="noopener">Facebook</a><a href="mailto:?subject=${ttl}&body=${url}">Email</a><button type="button" id="copy">Kopyahin ang link</button></div>
       <nav class="pn" aria-label="Iba pang artikulo"><div>${all[i + 1] ? `<a href="${href(all[i + 1])}"><small>Nakaraan</small>${esc(all[i + 1].title)}</a>` : ''}</div><div>${all[i - 1] ? `<a href="${href(all[i - 1])}"><small>Susunod</small>${esc(all[i - 1].title)}</a>` : ''}</div></nav>`;
     $('copy').addEventListener('click', e => { navigator.clipboard?.writeText(location.href); e.target.textContent = 'Nakopya na'; });
-    const rel = all.filter(x => x.id !== a.id && x.event === a.event).slice(0, 3);
+    const rel = all.filter(x => x.id !== a.id && x.category === a.category && x.event === a.event).slice(0, 3);
     $('related').innerHTML = rel.map(card).join('') || '<p class="muted">Wala pang kaugnay na artikulo.</p>';
   }
 };

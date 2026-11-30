@@ -1,8 +1,9 @@
 'use strict';
-/* Shared data, helpers and footer for AN LAWIG. Articles come from js/data.js; dashboard edits persist in localStorage (prototype only). */
+/* Shared data, helpers and footer for AN LAWIG. Published articles come from js/data.js, which the admin API (api/) regenerates on every save. */
 const ROOT = document.body.dataset.root || '';
-const CATS = ['News','Editorial','Opinion','Features','Literary','Sports','Science and Technology','Photojournalism'];
-const LABEL = {'News':'Balita','Editorial':'Editoryal','Opinion':'Opinyon','Features':'Lathalain','Literary':'Panitikan','Sports':'Isports','Science and Technology':'Agham at Teknolohiya','Photojournalism':'Potograpiya'};
+/* Public categories. 'Science and Technology' and 'Photojournalism' were retired (no articles used them). 'Sports' is shown as Pampalakasan. */
+const CATS = ['News','Editorial','Opinion','Features','Literary','Sports'];
+const LABEL = {'News':'Balita','Editorial':'Editoryal','Opinion':'Opinyon','Features':'Lathalain','Literary':'Panitikan','Sports':'Pampalakasan'};
 const t = c => LABEL[c] || c;
 const slug = c => c.toLowerCase().replace(' and ', '-').replace(/\s+/g, '-');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -19,12 +20,7 @@ const ph = n => {
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><rect width="800" height="450" fill="hsl(${h},70%,22%)"/><circle cx="400" cy="225" r="90" fill="#F2A71B" fill-opacity=".18"/></svg>`);
 };
 
-const store = {
-  get(k, seed) { try { return JSON.parse(localStorage.getItem(k)) || seed; } catch { return seed; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { alert('Hindi na-save. Puno na ang storage ng browser; gumamit ng mas maliit na larawan.'); return false; } }
-};
-const KEY = 'al_articles_v3';
-const getArticles = () => store.get(KEY, AL_ARTICLES);
+const getArticles = () => (typeof AL_ARTICLES !== 'undefined' ? AL_ARTICLES : []);
 const published = () => getArticles().filter(a => a.status === 'published')
   .sort((a, b) => b.date.localeCompare(a.date) || (b.order || 0) - (a.order || 0));
 

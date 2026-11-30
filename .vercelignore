@@ -1,0 +1,6 @@
+# Not part of the public website (the admin API reads content/ from GitHub, not from the deployment)
+content/
+scripts/
+.env*
+README.md
+ADMIN-GUIDE.md

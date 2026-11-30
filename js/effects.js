@@ -22,6 +22,18 @@
     if (bar) bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
   }, {passive: true});
 
+  /* Pen-nib floating control: appears after scrolling and returns the reader to the top of the page */
+  const NIB = '<svg viewBox="0 0 24 38" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 1c1.2 5.6 4.2 11.6 9 17.4-.6 3.6-2.6 6.6-3.9 9.6H6.9C5.6 25 3.6 22 3 18.4 7.8 12.6 10.8 6.6 12 1Zm-.45 3.2v13.1a2.3 2.3 0 1 0 .9 0V4.2h-.9Z"/><rect x="6.2" y="29.3" width="11.6" height="2.2" rx="1.1"/><rect x="6.2" y="32.6" width="11.6" height="3.2" rx="1.6"/></svg>';
+  const pen = Object.assign(document.createElement('button'), {type: 'button', className: 'pen-top', innerHTML: NIB});
+  pen.setAttribute('aria-label', 'Bumalik sa itaas ng pahina'); pen.title = 'Bumalik sa itaas';
+  pen.addEventListener('click', () => {
+    scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    document.querySelector('.site-header a, .skip')?.focus({preventScroll: true});
+  });
+  if (document.body.dataset.page !== 'admin') document.body.append(pen);
+  const showPen = () => pen.classList.toggle('show', scrollY > 480);
+  addEventListener('scroll', showPen, {passive: true}); showPen();
+
   /* Lightbox for [data-zoom] buttons (Pamatnugutan photos) */
   const lb = document.getElementById('lb');
   if (lb) {

@@ -4,61 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard | AN LAWIG</title>
-<meta name="description" content="AN LAWIG, ang opisyal na publikasyon ng mga mag-aaral. Panulat ang Sagwan, Katotohanan ang Tangan.">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A1F5C">
-<meta property="og:site_name" content="AN LAWIG">
-<meta property="og:title" content="Dashboard | AN LAWIG">
-<meta property="og:description" content="AN LAWIG, ang opisyal na publikasyon ng mga mag-aaral. Panulat ang Sagwan, Katotohanan ang Tangan.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="assets/logos/lawig-pfp.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logos/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/logos/favicon-64.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/logos/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Oswald:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+<link rel="stylesheet" href="css/admin.css">
 </head>
-<body data-root="" data-page="admin">
-<div id="loader" role="status" aria-label="Naglo-load ang AN LAWIG"><div class="ld-logo"><img src="assets/logos/lawig-pfp.png" alt=""></div><div class="ld-name" aria-hidden="true"><span style="animation-delay:0.25s">A</span><span style="animation-delay:0.32s">N</span><span style="animation-delay:0.39s">&nbsp;</span><span style="animation-delay:0.46s">L</span><span style="animation-delay:0.53s">A</span><span style="animation-delay:0.60s">W</span><span style="animation-delay:0.67s">I</span><span style="animation-delay:0.74s">G</span></div><div class="ld-tag">Panulat ang Sagwan, Katotohanan ang Tangan.</div></div>
+<body data-page="admin">
 <a class="skip" href="#main">Lumaktaw sa nilalaman</a>
-<header id="site-header" class="site-header"></header>
-<main id="main">
-<section class="wrap band">
-  <h1 class="sec-title">Dashboard ng Nilalaman</h1>
-  <p class="notice"><strong>Prototype lamang.</strong> Nakaimbak ang mga pagbabago sa localStorage ng browser na ito at walang login. Hindi ito ligtas at hindi para sa maraming user. Kailangan ng backend ang tunay na sistema. Ang mga orihinal na artikulo ay nasa <code>js/data.js</code>.</p>
-  <form id="gate" class="panel" style="max-width:420px"><h2>Mag-login</h2><label>Password<input id="gate-pw" type="password" required autocomplete="current-password"></label><p id="gate-err" class="muted" role="alert"></p><button class="btn" type="submit">Pumasok</button></form>
-  <div id="admin-app" hidden>
-  <div class="row" style="margin-top:20px;flex-wrap:wrap"><button class="btn" type="button" id="export">I-download ang data.js</button><button class="btn ghost-btn" type="button" id="reset-all">Ibalik sa orihinal</button><button class="btn ghost-btn" type="button" id="logout">Mag-logout</button></div>
-  <div class="admin-grid">
-    <form id="art-form" class="panel">
-      <h2>Artikulo</h2>
-      <input type="hidden" id="f-id">
-      <label>Pamagat<input id="f-title" required></label>
-      <label>Seksyon o pangyayari (hal. MATH HERO 2026)<input id="f-kick"></label>
-      <label>Kategorya<select id="f-cat"></select></label>
-      <label>May-akda<input id="f-author" required></label>
-      <label>Petsa<input id="f-date" type="date" required></label>
-      <label>Larawan<input id="f-img" type="file" accept="image/*"></label>
-      <label>Caption at kredito<input id="f-cap" placeholder="Caption. Kuha ni …"></label>
-      <label>Nilalaman (maglagay ng blangkong linya sa pagitan ng talata)<textarea id="f-body" rows="8" required></textarea></label>
-      <label>Katayuan<select id="f-status"><option value="published">Nailathala</option><option value="draft">Draft</option></select></label>
-      <label class="check"><input id="f-feat" type="checkbox"> Itampok na artikulo</label>
-      <div class="row"><button class="btn" type="submit">I-save ang artikulo</button><button class="btn ghost-btn" type="button" id="art-reset">Linisin ang form</button></div>
-    </form>
-    <div class="panel"><h2>Lahat ng artikulo</h2><label>Salain ayon sa kategorya<select id="f-filter"></select></label><div id="art-table" class="scroll"></div></div>
-  </div></div>
+
+<!-- Login -->
+<section id="login-view" class="login" hidden>
+  <form id="login-form" class="login-card" novalidate>
+    <img src="assets/logos/lawig-pfp.png" alt="" width="72" height="72">
+    <h1>AN LAWIG</h1>
+    <p class="sub">Dashboard ng Patnugutan</p>
+    <div id="config-msg" class="alert warn" role="alert" hidden></div>
+    <label for="login-pw">Password ng admin</label>
+    <input id="login-pw" type="password" autocomplete="current-password" required maxlength="200">
+    <p id="login-err" class="field-err" role="alert"></p>
+    <button class="btn primary wide" type="submit"><span>Mag-login</span></button>
+    <a class="back" href="index.html">← Bumalik sa website</a>
+  </form>
 </section>
-</main>
-<footer id="site-footer" class="site-footer"></footer>
-<script src="js/data.js"></script>
+
+<!-- App -->
+<div id="app" class="app" hidden>
+  <aside class="side" id="side">
+    <a class="side-brand" href="#overview"><img src="assets/logos/lawig-pfp.png" alt="" width="40" height="40"><span>AN LAWIG<small>Dashboard</small></span></a>
+    <nav aria-label="Admin">
+      <a href="#overview" data-view="overview">Pangkalahatang-tanaw</a>
+      <a href="#articles" data-view="articles">Mga artikulo</a>
+      <a href="#new" data-view="editor">Bagong artikulo</a>
+      <a href="index.html" target="_blank" rel="noopener">Tingnan ang website ↗</a>
+    </nav>
+    <button type="button" class="btn ghost wide" id="logout">Mag-logout</button>
+  </aside>
+
+  <main id="main" class="main" tabindex="-1">
+    <header class="topbar">
+      <button type="button" class="menu-btn" id="menu-btn" aria-controls="side" aria-expanded="false" aria-label="Buksan ang menu">☰</button>
+      <h1 id="view-title">Pangkalahatang-tanaw</h1>
+      <span id="storage-badge" class="badge muted"></span>
+    </header>
+
+    <!-- Overview -->
+    <section id="v-overview" class="view" aria-labelledby="view-title">
+      <div class="stats" id="stats"></div>
+      <div class="cols">
+        <div class="panel"><h2>Ayon sa kategorya</h2><ul class="cat-list" id="cat-counts"></ul></div>
+        <div class="panel"><h2>Pinakabagong artikulo</h2><ul class="recent" id="recent"></ul><a class="link" href="#articles">Tingnan ang lahat →</a></div>
+      </div>
+    </section>
+
+    <!-- Article list -->
+    <section id="v-articles" class="view" hidden>
+      <div class="toolbar" role="search">
+        <label class="sr" for="q">Maghanap</label><input id="q" type="search" placeholder="Maghanap ayon sa pamagat o may-akda">
+        <label class="sr" for="fcat">Kategorya</label><select id="fcat"></select>
+        <label class="sr" for="fstatus">Katayuan</label>
+        <select id="fstatus"><option value="">Lahat ng katayuan</option><option value="published">Nailathala</option><option value="draft">Draft</option></select>
+        <a class="btn primary" href="#new">+ Bagong artikulo</a>
+      </div>
+      <p id="list-count" class="muted small" aria-live="polite"></p>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th scope="col">Pamagat</th><th scope="col">Kategorya</th><th scope="col">Petsa</th><th scope="col">Katayuan</th><th scope="col"><span class="sr">Mga aksyon</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </section>
+
+    <!-- Editor -->
+    <section id="v-editor" class="view" hidden>
+      <form id="editor" class="editor" novalidate>
+        <input type="hidden" id="e-id">
+        <div class="ed-main panel">
+          <label for="e-title">Pamagat <span class="req">*</span></label>
+          <textarea id="e-title" rows="2" maxlength="300" required></textarea>
+          <label for="e-body">Nilalaman <span class="req">*</span> <small>Mag-iwan ng isang blangkong linya sa pagitan ng mga talata.</small></label>
+          <textarea id="e-body" rows="18" required></textarea>
+          <label for="e-credits">Mga kredito <small>Isa bawat linya, hal. “Ulat ni …”, “Mga larawang kuha ni …”</small></label>
+          <textarea id="e-credits" rows="3" maxlength="2000"></textarea>
+        </div>
+        <div class="ed-side">
+          <div class="panel">
+            <h2>Paglalathala</h2>
+            <label for="e-status">Katayuan</label>
+            <select id="e-status"><option value="draft">Draft (hindi makikita ng publiko)</option><option value="published">Nailathala</option></select>
+            <label class="check"><input id="e-feat" type="checkbox"> Itampok na artikulo</label>
+            <div class="actions">
+              <button class="btn primary wide" type="submit" id="save-btn"><span>I-save</span></button>
+              <a class="btn ghost wide" href="#articles">Kanselahin</a>
+            </div>
+            <p class="muted small" id="publish-note"></p>
+          </div>
+          <div class="panel">
+            <h2>Detalye</h2>
+            <label for="e-cat">Kategorya <span class="req">*</span></label><select id="e-cat" required></select>
+            <label for="e-author">May-akda <span class="req">*</span></label><input id="e-author" maxlength="200" required>
+            <label for="e-date">Petsa <span class="req">*</span></label><input id="e-date" type="date" required>
+            <label for="e-kick">Seksyon / kicker <small>hal. Palakasan</small></label><input id="e-kick" maxlength="120">
+            <label for="e-event">Pangyayari <small>para sa salaan sa pambungad, hal. PAHUGYAWAY 2026</small></label><input id="e-event" maxlength="120" list="events"><datalist id="events"></datalist>
+          </div>
+          <div class="panel">
+            <h2>Pubmat</h2>
+            <div class="preview" id="img-preview"><span class="muted small">Walang larawan</span></div>
+            <label for="e-img">Pumili ng larawan <small>JPG, PNG o WebP, hanggang 15 MB. Awtomatikong pinaliliit.</small></label>
+            <input id="e-img" type="file" accept="image/jpeg,image/png,image/webp">
+            <label for="e-cap">Caption <small>opsyonal</small></label><input id="e-cap" maxlength="300">
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<div id="loading" class="loading" role="status"><span class="spinner" aria-hidden="true"></span><span>Naglo-load…</span></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<dialog id="confirm" class="confirm"><form method="dialog"><p id="confirm-msg"></p><div class="row"><button class="btn ghost" value="cancel">Huwag</button><button class="btn danger" value="ok">Burahin</button></div></form></dialog>
+
 <script src="js/main.js"></script>
-<script src="js/navigation.js"></script>
-<script src="js/search.js"></script>
-<script src="js/articles.js"></script>
-<script src="js/effects.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>
