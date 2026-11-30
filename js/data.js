@@ -692,7 +692,6 @@ const AL_ARTICLES = [
   "event": "MATH HERO 2026",
   "author": "Angelene Ungab at Lovely Steffany Quimpan",
   "credits": [
-   "Ulat nina Angelene Ungab at Lovely Steffany Quimpan",
    "Mga larawan at pag-aanyo ni Kent Jonard Uriarte"
   ],
   "date": "2026-11-18",
@@ -702,7 +701,7 @@ const AL_ARTICLES = [
   "image": "assets/images/news/26.jpg",
   "thumb": "assets/images/news/26-sm.jpg",
   "caption": "Pubmat ng AN LAWIG",
-  "summary": "Sa kabila ng pabago-bagong panahon, hindi nagpatinag ang College of Teacher Education (CTE) matapos makamit ang ikalawang puwesto matapos makapagtala ng 11,400 puntos gam…",
+  "summary": "Sa kabila ng pabago-bagong panahon, hindi nagpatinag ang College of Teacher Education (CTE) matapos makamit ang ikalawang puwesto matapos makapagtala ng 11,400 puntos ga…",
   "body": [
    "Sa kabila ng pabago-bagong panahon, hindi nagpatinag ang College of Teacher Education (CTE) matapos makamit ang ikalawang puwesto matapos makapagtala ng 11,400 puntos gamit ang sistemang Microbots sa kauna-unahang MATH HERO 2026, na ginanap sa harap ng NEMSU Gymnasium, kahapon.",
    "Nakiisa sa paligsahan ang limang kolehiyo, kabilang ang College of Accountancy (CA), College of Arts and Sciences (CAS), College of Business and Management (CBM), College of Engineering and Technology (CET), College of Information Technology Education (CITE), at CTE.",
