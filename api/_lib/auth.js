@@ -16,24 +16,33 @@ function missingConfig() {
   return missing;
 }
 
-/* Format: scrypt$N$r$p$saltBase64$hashBase64 */
+/* Format: scrypt:N:r:p:salt:hash (base64url). The older scrypt$N$r$p$salt$hash form is still accepted,
+   but ":" is preferred because some .env importers treat "$" as a variable reference and alter the value. */
+function parseHash(stored) {
+  const clean = String(stored || '').trim().replace(/^ADMIN_PASSWORD_HASH=/, '').replace(/^(['"])(.*)\1$/, '$2');
+  const parts = clean.split(clean.includes(':') ? ':' : '$');
+  if (parts.length !== 6 || parts[0] !== 'scrypt') return null;
+  const [, N, r, p, salt, hash] = parts;
+  const expected = Buffer.from(hash, 'base64');
+  if (!(+N > 1) || !(+r > 0) || !(+p > 0) || expected.length < 32 || Buffer.from(salt, 'base64').length < 16) return null;
+  return {N: +N, r: +r, p: +p, salt: Buffer.from(salt, 'base64'), expected};
+}
+const hashFormatOk = () => !!parseHash(process.env.ADMIN_PASSWORD_HASH);
+
 function verifyPassword(password, stored) {
-  const parts = String(stored || '').split('$');
-  if (parts.length !== 6 || parts[0] !== 'scrypt') return false;
-  const [, N, r, p, saltB64, hashB64] = parts;
-  const expected = Buffer.from(hashB64, 'base64');
+  const h = parseHash(stored);
+  if (!h) return false;
   let actual;
   try {
-    actual = crypto.scryptSync(String(password), Buffer.from(saltB64, 'base64'), expected.length,
-      {N: +N, r: +r, p: +p, maxmem: 256 * 1024 * 1024});
+    actual = crypto.scryptSync(String(password), h.salt, h.expected.length, {N: h.N, r: h.r, p: h.p, maxmem: 256 * 1024 * 1024});
   } catch { return false; }
-  return expected.length > 0 && crypto.timingSafeEqual(expected, actual);
+  return crypto.timingSafeEqual(h.expected, actual);
 }
 
 function hashPassword(password) {
   const N = 32768, r = 8, p = 1, salt = crypto.randomBytes(16);
   const hash = crypto.scryptSync(String(password), salt, 64, {N, r, p, maxmem: 256 * 1024 * 1024});
-  return ['scrypt', N, r, p, salt.toString('base64'), hash.toString('base64')].join('$');
+  return ['scrypt', N, r, p, salt.toString('base64url'), hash.toString('base64url')].join(':');
 }
 
 const key = () => crypto.createHash('sha256').update(`${process.env.SESSION_SECRET}\n${process.env.ADMIN_PASSWORD_HASH}`).digest();
@@ -90,4 +99,4 @@ function recordFailure(req) {
 }
 const clearFailures = req => failures.delete(clientIp(req));
 
-module.exports = {missingConfig, verifyPassword, hashPassword, createSession, readSession, sessionCookie, clearCookie, isLocked, recordFailure, clearFailures};
+module.exports = {missingConfig, hashFormatOk, verifyPassword, hashPassword, createSession, readSession, sessionCookie, clearCookie, isLocked, recordFailure, clearFailures};

@@ -10,6 +10,7 @@ module.exports = (req, res) => {
   return send(res, 200, {
     configured: missing.length === 0,
     missing,
+    passwordHashValid: auth.hashFormatOk(), // false = ADMIN_PASSWORD_HASH was pasted incompletely or altered
     authenticated: !!auth.readSession(req),
     storage: store.mode()
   });
