@@ -617,10 +617,10 @@ const AL_ARTICLES = [
   "category": "News",
   "status": "published",
   "featured": false,
-  "image": "assets/images/news/22.jpg",
-  "thumb": "assets/images/news/22-sm.jpg",
+  "image": "assets/images/news/u20261130-8bd21f11.jpg",
+  "thumb": "assets/images/news/u20261130-8bd21f11-sm.jpg",
   "caption": "Pubmat ng AN LAWIG (ginamit ang pubmat ng Pinning at NEMSUGA 2026)",
-  "summary": "Ibinahagi ni G. John Damort Guingguing, Top 7 sa Licensure Examination for Professional Teachers (LEPT) ng Setyembre 2025, ang mga newly pinned pre-service teacher na mag…",
+  "summary": "Ibinahagi ni G. John Damort Guingguing, Top 7 sa Licensure Examination for Professional Teachers (LEPT) ng Setyembre 2025, ang mga newly pinned pre-service teacher na ma…",
   "body": [
    "Ibinahagi ni G. John Damort Guingguing, Top 7 sa Licensure Examination for Professional Teachers (LEPT) ng Setyembre 2025, ang mga newly pinned pre-service teacher na maging matatag sa pagharap sa mga hamon ng buhay at pagtuturo sa kaniyang testimonyal na mensahe sa Pinning at NEMSUGA Ceremony na ginanap kahapon, Nobyembre 18, sa Tandag City Gymnasium.",
    "Inihalintulad niya ang kaniyang paglalakbay patungo sa pagiging guro sa mga elemento ng isang kuwento—tauhan, tagpuan, banghay, at tema—na sumasalamin sa mga pagsubok na kaniyang nalampasan bilang isang intern at LEPT taker.",
