@@ -124,7 +124,7 @@ button,input,select,textarea{font:inherit}
 .reader figure{margin:32px -70px 36px}
 .reader figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .reader figcaption{font-size:14px;font-style:italic;color:var(--muted);padding-top:8px}
-.reader .body p{font-size:16px;line-height:1.8;margin:0 0 1.15em;overflow-wrap:break-word}
+.reader .body p{font-size:16px;line-height:1.8;text-align:justify;text-justify:inter-word;hyphens:auto;margin:0 0 1.15em;overflow-wrap:break-word}
 .reader .body p:first-child::first-letter{font:700 3.6rem/.8 var(--disp);float:left;padding:6px 10px 0 0;color:var(--deep)}
 .credits{border-left:4px solid var(--gold);background:var(--mist);padding:14px 20px;margin:28px 0;font-size:15px}
 .credits p{margin:2px 0}
