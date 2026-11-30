@@ -580,7 +580,6 @@ const AL_ARTICLES = [
   "event": "Pinning at NEMSUGA 2026",
   "author": "Shylo Rhovel Balunan",
   "credits": [
-   "Ulat ni Shylo Rhovel Balunan",
    "Larawang kuha ni Vina Grace Andahao",
    "Pag-aanyo ni Philip Sapong"
   ],
