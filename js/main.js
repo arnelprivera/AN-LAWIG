@@ -35,6 +35,6 @@ function renderFooter() {
     <div><h4>Mga Kategorya</h4><ul>${CATS.map(c => `<li><a href="${ROOT}categories/${slug(c)}.html">${t(c)}</a></li>`).join('')}</ul></div>
     <div><h4>Makipag-ugnayan</h4><p><a href="${GMAIL}" target="_blank" rel="noopener">${EMAIL}</a></p>
       <p><a href="${FB}" target="_blank" rel="noopener">Facebook</a> &nbsp;|&nbsp; <a href="${IG}" target="_blank" rel="noopener">Instagram</a></p></div>
-  </div><div class="copy">© ${new Date().getFullYear()} AN LAWIG. Nakalaan ang lahat ng karapatan.</div>`;
+  </div>`;
 }
 renderFooter();
