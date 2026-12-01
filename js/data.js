@@ -888,27 +888,5 @@ const AL_ARTICLES = [
    "Kinilala ang panalong pangkat na sina Andahao, Pillodar, Star Light “starxd” Trio, Desiree “sedx_” Estrada, at Ashley “aepqq” Noval."
   ],
   "order": 34
- },
- {
-  "id": 35,
-  "title": "PANAlo",
-  "kicker": "",
-  "event": "PAHUGYAWAY 2026",
-  "author": "Dibuho ni Princess Monterola, Ivy Montenegro, at Rocelyn Alegre",
-  "credits": [
-   "Ulat ni Dibuho ni Princess Monterola, Ivy Montenegro, at Rocelyn Alegre"
-  ],
-  "date": "2026-12-01",
-  "category": "Cartoon",
-  "status": "published",
-  "featured": false,
-  "image": "assets/images/news/u20261201-fe1e25fa.jpg",
-  "thumb": "assets/images/news/u20261201-fe1e25fa-sm.jpg",
-  "caption": "",
-  "summary": "Sa isang kaganapan, makikitang kayang talunin ng katapangan ang bughaw na larawan.",
-  "body": [
-   "Sa isang kaganapan, makikitang kayang talunin ng katapangan ang bughaw na larawan."
-  ],
-  "order": 35
  }
 ];
