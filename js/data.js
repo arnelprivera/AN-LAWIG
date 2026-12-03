@@ -888,27 +888,5 @@ const AL_ARTICLES = [
    "Kinilala ang panalong pangkat na sina Andahao, Pillodar, Star Light “starxd” Trio, Desiree “sedx_” Estrada, at Ashley “aepqq” Noval."
   ],
   "order": 34
- },
- {
-  "id": 35,
-  "title": "hwbjdefwss",
-  "kicker": "weffwd",
-  "event": "PAHUGYAWAY 2026",
-  "author": "wefd",
-  "credits": [
-   "ewd sd"
-  ],
-  "date": "2026-12-03",
-  "category": "Opinion",
-  "status": "published",
-  "featured": false,
-  "image": "assets/images/news/u20261203-625c1566.jpg",
-  "thumb": "assets/images/news/u20261203-625c1566-sm.jpg",
-  "caption": "",
-  "summary": "fevwefdw",
-  "body": [
-   "fevwefdw"
-  ],
-  "order": 35
  }
 ];
