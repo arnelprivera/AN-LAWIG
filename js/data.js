@@ -888,5 +888,32 @@ const AL_ARTICLES = [
    "Kinilala ang panalong pangkat na sina Andahao, Pillodar, Star Light “starxd” Trio, Desiree “sedx_” Estrada, at Ashley “aepqq” Noval."
   ],
   "order": 34
+ },
+ {
+  "id": 35,
+  "title": "𝗡𝗘𝗠𝗦𝗨 𝗧𝗮𝗻𝗱𝗮𝗴, 𝗻𝗮𝗴𝗯𝗶𝗴𝗮𝘆-𝗽𝘂𝗴𝗮𝘆 𝘀𝗮 𝟭𝟭 𝗟𝗘𝗣𝗧 𝘁𝗼𝗽𝗻𝗼𝘁𝗰𝗵𝗲𝗿𝘀 𝗮𝘁 𝟮𝟮𝟯 𝗽𝗮𝘀𝘀𝗲𝗿𝘀",
+  "kicker": "",
+  "event": "Iba pa",
+  "author": "Zildjian Mordeno at Ernest John Palma",
+  "credits": [
+   "Ulat ni Zildjian Mordeno at Ernest Palma",
+   "Mga larawang kuha ni Kent Jonard Uriarte"
+  ],
+  "date": "2026-12-10",
+  "category": "News",
+  "status": "published",
+  "featured": true,
+  "image": "assets/images/news/u20261210-eaae617e.jpg",
+  "thumb": "assets/images/news/u20261210-eaae617e-sm.jpg",
+  "caption": "",
+  "summary": "Binigyang-pagkilala ng North Eastern Mindanao State University (NEMSU) Tandag Campus ang tagumpay ng 223 bagong lisensiyadong guro, kabilang ang 11 topnotchers sa Septem…",
+  "body": [
+   "Binigyang-pagkilala ng North Eastern Mindanao State University (NEMSU) Tandag Campus ang tagumpay ng 223 bagong lisensiyadong guro, kabilang ang 11 topnotchers sa September 2026 Licensure Examination for Professional Teachers (LEPT), sa pamamagitan ng parada at programang pagkilala na ginanap sa BEED Function Hall, ngayong araw.",
+   "Nagsimula ang parada sa gusali ng College of Teacher Education (CTE) at umikot sa lungsod ng Tandag, kasama ang mga opisyal, guro, at mag-aaral ng pamantasan.",
+   "Matapos ang naging parada, sinundan naman ito ng pormal na programang kumikilala sa mga topnotcher at passers ng LEPT, kasabay ng mga mensahe ng pagbati at paghikayat mula sa mga opisyal ng pamantasan at kolehiyo.",
+   "Bilang bahagi ng programa, ibinahagi ni Guada Marie Tomalon, Top 5 sa Elementary Level, ang kaniyang Testament of Triumph na nagpapahayag ng kaniyang paglalakbay sa buhay bilang mag-aaral ng CTE hanggang sa maging topnotcher.",
+   "Nagtapos ang programa sa pagkilala at paggawad ng mga sertipiko sa mga bagong lisensiyadong guro, habang sinundan ito ng pangwakas na mensahe ni Kate Darlene Tangliben, BSEd Filipino Program Coordinator."
+  ],
+  "order": 35
  }
 ];
