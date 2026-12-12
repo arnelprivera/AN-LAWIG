@@ -900,7 +900,7 @@
   "date": "2026-12-10",
   "category": "News",
   "status": "published",
-  "featured": true,
+  "featured": false,
   "image": "assets/images/news/u20261210-eaae617e.jpg",
   "thumb": "assets/images/news/u20261210-eaae617e-sm.jpg",
   "caption": "",
@@ -913,5 +913,32 @@
    "Nagtapos ang programa sa pagkilala at paggawad ng mga sertipiko sa mga bagong lisensiyadong guro, habang sinundan ito ng pangwakas na mensahe ni Kate Darlene Tangliben, BSEd Filipino Program Coordinator."
   ],
   "order": 35
+ },
+ {
+  "id": 36,
+  "title": "‘𝗣𝗮𝘀𝗸𝗼 𝘀𝗮 𝗕𝗮𝗿𝗿𝗶𝗼’: 𝗖𝗧𝗘, 𝗺𝗮𝗸𝘂𝗹𝗮𝘆 𝗻𝗮 𝗻𝗮𝗴𝗻𝗶𝗻𝗴𝗻𝗶𝗻𝗴 𝘀𝗮 𝗺𝗴𝗮 𝗽𝗮𝗹𝗶𝗴𝘀𝗮𝗵𝗮𝗻𝗴 𝗽𝗮𝗺𝗮𝘀𝗸𝗼",
+  "kicker": "",
+  "event": "Iba pa",
+  "author": "Arnold Rivera",
+  "credits": [
+   "Ulat ni Arnold Rivera",
+   "Mga kuhang larawan nina Kent Jonard Uriarte, Ernest Palma, at Jenefer Espinoza"
+  ],
+  "date": "2026-12-11",
+  "category": "News",
+  "status": "published",
+  "featured": true,
+  "image": "assets/images/news/u20261212-083a9ad8.jpg",
+  "thumb": "assets/images/news/u20261212-083a9ad8-sm.jpg",
+  "caption": "",
+  "summary": "Kumikislap. Umaalingawngaw. Nagliliwanag.",
+  "body": [
+   "Kumikislap. Umaalingawngaw. Nagliliwanag.",
+   "Ilan lamang ito sa mga salitang sumasalamjn sa makukay na diwa ng Pasko na bumalot sa NEMSU Liwanag ’26, kung saan nanguna ang College of Teacher Education (CTE) sa Christmas Caroling habang nasungkit naman ang ikaapat na puwesto sa Christmas Tree Contest nitong Disyembre 11, sa NEMSU Basketball Court.",
+   "Binigyang-buhay ng mga mag-aaral ng CTE ang Christmas Caroling sa pamamagitan ng pagtatanghal ng sariling komposisyon na naglalarawan sa masayang pag-anyaya sa isang tao na makipagdiwang ng Pasko sa baryo, kasabay ng ilang kilalang awiting pamasko.",
+   "Samantala, gamit ang mga tradisyonal na materyales, tampok sa likhang dekorasyon ng CTE ang kawayan bilang pangunahing elemento, na nagpamalas ng pagkamalikhain at husay sa muling paggamit ng mga likas na kagamitan.",
+   "Layunin ng NEMSU Liwanag ’26 na ipalaganap ang diwa ng Pasko, sa kabila ng abalang iskedyul ng mga NEMSUans sa paghahanda para sa papalapit na pagsusulit at pagtupad sa mga gawaing pang-akademiko."
+  ],
+  "order": 36
  }
 ]
